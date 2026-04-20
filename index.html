@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Snake</title>
+    <meta name="description" content="A modern, neon-styled Cyber Snake game.">
+    <!-- Using user requested Google Font: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas Layer -->
+        <canvas id="gameCanvas" width="600" height="600"></canvas>
+        
+        <!-- UI Overlays -->
+        <div id="ui-layer">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="panel active">
+                <h1 class="glitch" data-text="CYBER SNAKE">CYBER SNAKE</h1>
+                <p>Welcome to the grid. Survive and grow.</p>
+                <button id="start-btn" aria-label="Initialize Game">INITIALIZE</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="panel hidden">
+                <h2 class="glitch" data-text="GAME OVER">GAME OVER</h2>
+                <div class="score-display">
+                    SYSTEM SCORE: <span id="final-score" class="neon-text">0</span>
+                </div>
+                <!-- Input for the Local Storage leaderboard logic -->
+                <div class="input-group">
+                    <input type="text" id="player-name" placeholder="ENTER CODENAME" maxlength="10" autocomplete="off">
+                    <button id="save-score-btn">SAVE & VIEW BOARD</button>
+                </div>
+                <button id="restart-btn" class="secondary-btn">REBOOT SYSTEM</button>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboard-screen" class="panel hidden">
+                <h2 class="neon-title">TOP OPERATIVES</h2>
+                <ul id="leaderboard-list">
+                    <!-- Populated by script.js from localStorage -->
+                </ul>
+                <button id="play-again-btn">RETURN TO GRID</button>
+            </div>
+
+            <!-- In-Game HUD -->
+            <div id="hud" class="hidden">
+                <div class="hud-item">SCORE: <span id="current-score">0</span></div>
+                <div class="hud-item">LEVEL: <span id="current-level">1</span></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
